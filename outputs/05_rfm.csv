@@ -1,0 +1,7 @@
+segment,buyers,share_of_buyers,revenue,share_of_revenue,avg_recency_days,avg_purchase_sessions,avg_order_value
+1. Champions,70939,0.1017,181097248.69,0.3585,7.8,6.14,415.53
+2. Loyal,109910,0.1576,105165871.09,0.2082,14.9,2.71,353.35
+3. New buyers,150114,0.2152,47102191.92,0.0932,9.8,1.0,313.78
+4. At risk,76110,0.1091,86344399.2,0.1709,41.9,3.01,377.39
+5. Needs attention,87519,0.1255,26031238.44,0.0515,21.0,1.0,297.44
+6. Lapsed one-timers,202878,0.2909,59385344.1,0.1176,45.0,1.0,292.71

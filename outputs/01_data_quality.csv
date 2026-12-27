@@ -1,0 +1,17 @@
+check_name,value
+raw rows,109950743
+distinct users,5316649
+rows after de-duplication,109820004
+duplicate rows removed,130739
+distinct sessions,23016650
+first date,2019-10-01
+last date,2019-11-30
+share of events: view,0.95
+share of events: cart,0.0349
+share of events: purchase,0.0151
+share missing category_code,0.3222
+share missing brand,0.1395
+share missing user_session,0.0
+events with price <= 0,256657
+purchase sessions without a cart event (share),0.3297
+partial weeks,2
