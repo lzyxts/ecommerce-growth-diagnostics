@@ -1,0 +1,356 @@
+<style>
+.gd{display:grid;gap:var(--cds-gap-xl,28px);max-width:1180px;margin:0 auto;font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.gd h1{font:400 var(--cds-font-size-title,28px)/1.2 var(--font-anthropic-serif);margin:0 0 6px}
+.gd h2{font-size:var(--cds-font-size-heading,18px);font-weight:var(--cds-font-weight-medium,500);line-height:1.3;margin:0 0 4px}
+.gd h3{font-size:var(--cds-font-size-body,14px);font-weight:var(--cds-font-weight-medium,500);margin:0 0 6px}
+.gd p{margin:0;line-height:1.5;max-width:75ch}
+.gd-mut{color:var(--color-fg-muted)}
+.gd-cap{font-size:var(--cds-font-size-caption,12px);color:var(--color-fg-muted);line-height:1.45}
+.gd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.gd-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius,8px);padding:var(--cds-pad-lg,16px);min-width:0}
+.gd-big{font:400 30px/1.15 var(--font-anthropic-serif);display:block;margin:4px 0}
+.gd-two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-top:12px}
+.gd-even{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.gd-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0 12px}
+.gd-grp{display:inline-flex;border:1px solid var(--color-border-line);border-radius:var(--cds-radius,8px);overflow:hidden}
+.gd-seg{appearance:none;border:0;background:transparent;color:var(--color-fg-muted);font:inherit;font-size:13px;padding:6px 10px;cursor:pointer}
+.gd-seg+.gd-seg{border-left:1px solid var(--color-border-line)}
+.gd-seg[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg)}
+.gd-seg:focus-visible{outline:2px solid var(--color-fg);outline-offset:-3px}
+.gd-chart{position:relative;min-height:220px}
+.gd-chart svg{display:block;width:100%}
+.gd-chart text{font-family:var(--font-anthropic-sans);font-size:12px;fill:var(--cds-text-secondary)}
+.gd-chart text.ink{fill:var(--color-fg)}
+[data-draw=funnel] text.ink{paint-order:stroke;stroke:var(--color-panel);stroke-width:4px}
+.gd-chart .ax path{display:none}.gd-chart .ax line{stroke:var(--cds-chart-grid)}
+.gd-tip{position:absolute;pointer-events:none;z-index:3;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:8px 10px;font-size:12px;line-height:1.5;width:max-content;max-width:230px}
+.gd-tip b{display:block}
+.gd-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--color-fg-muted);margin:0 0 8px;padding:0;list-style:none}
+.gd-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.gd-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--color-border-line);font-size:14px;font-variant-numeric:tabular-nums}
+.gd label{display:block;font-size:13px;margin-top:12px}
+.gd input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--color-fg)}
+.gd select{max-width:100%}
+.gd-out{margin-top:14px;padding-top:12px;border-top:1px solid var(--color-border-line)}
+.gd-plan{display:grid;grid-template-columns:minmax(92px,auto) minmax(0,1fr);gap:9px 16px;margin:0;font-size:14px;line-height:1.5}
+.gd-plan dt{color:var(--color-fg-muted)}.gd-plan dd{margin:0}
+.gd-tldr{margin-top:14px}.gd-tldr h2{margin-bottom:10px}.gd-tldr dd{max-width:80ch}
+.gd-defs summary{cursor:pointer;font-weight:var(--cds-font-weight-medium,500)}
+.gd-defs dl{margin-top:14px}
+.gd p.gd-out{margin-top:16px}
+#next .gd-card{margin-top:10px}
+.gd-recs{margin:0;padding-left:20px;display:grid;gap:12px;line-height:1.5}
+@media(max-width:760px){.gd-two,.gd-even{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="gd">
+<header>
+<h1 id="title">E-commerce growth diagnostics</h1>
+<p class="gd-cap">REES46 multi-category store · Oct 1 – Nov 30, 2019 · 109.8M events</p>
+<div class="gd-card gd-tldr" id="tldr" data-embeddable><h2>TL;DR</h2><dl class="gd-plan">
+<dt>Problem</dt><dd>Weekly buyers are flat at <b data-draw="val" data-fmt="k" data-source="flat_range" data-field="low" data-row="0">—</b>–<b data-draw="val" data-fmt="k" data-source="flat_range" data-field="high" data-row="0">—</b>, apart from a one-week sale spike in mid-November.</dd>
+<dt>Biggest leak</dt><dd>Only <b data-draw="val" data-fmt="p1" data-source="funnel" data-field="view_to_cart" data-where="cut=overall">—</b> of viewed products reach the cart. Once there, <b data-draw="val" data-fmt="p1" data-source="funnel" data-field="cart_to_purchase" data-where="cut=overall">—</b> are bought, so the product page matters more than checkout.</dd>
+<dt>Sale</dt><dd>Its peak day brought many buyers, but few returned. Of <b data-draw="val" data-fmt="k" data-source="sale_day" data-field="sale_day_buyers" data-row="0">—</b> people who first bought on Nov 17, <b data-draw="val" data-fmt="p1" data-source="sale_day" data-field="sale_day_rate" data-row="0">—</b> bought again within 13 days, against <b data-draw="val" data-fmt="p1" data-source="sale_day" data-field="normal_rate" data-row="0">—</b> before the sale.</dd>
+<dt>Do first</dt><dd>Test winning a second purchase from recent one-time buyers, who are <b data-draw="val" data-fmt="p0" data-source="opportunity" data-field="share_of_buyers" data-where="group=Recent one-time buyers">—</b> of all buyers.</dd>
+</dl></div>
+</header>
+
+<section class="gd-kpis" aria-label="Headline numbers">
+<div class="gd-card" id="kpi-cart" data-embeddable><span class="gd-cap">Viewed products added to cart</span><span class="gd-big" data-draw="val" data-fmt="p1" data-source="funnel" data-field="view_to_cart" data-where="cut=overall">—</span><span class="gd-cap">The biggest leak · 19 clean days</span></div>
+<div class="gd-card" id="kpi-buy" data-embeddable><span class="gd-cap">Carted products bought</span><span class="gd-big" data-draw="val" data-fmt="p1" data-source="funnel" data-field="cart_to_purchase" data-where="cut=overall">—</span><span class="gd-cap">Checkout is not the main problem</span></div>
+<div class="gd-card" id="kpi-churn" data-embeddable><span class="gd-cap">Sale-week buyers who skipped the next week</span><span class="gd-big" data-draw="val" data-fmt="k" data-source="growth" data-field="churned" data-where="event_week=2019-11-18">—</span><span class="gd-cap">of <span data-draw="val" data-fmt="k" data-source="growth" data-field="buyers" data-where="event_week=2019-11-11">—</span> sale-week buyers</span></div>
+<div class="gd-card" id="kpi-once" data-embeddable><span class="gd-cap">Buyers with one purchase session</span><span class="gd-big" data-draw="val" data-fmt="p0" data-source="one_time" data-field="share" data-row="0">—</span><span class="gd-cap">Oct – Nov, all buyers</span></div>
+</section>
+
+<section id="funnel">
+<h2>Most shoppers leave before the cart, not at checkout</h2>
+<p class="gd-mut">Each unit is one product viewed in one session. Pick a bar to size what fixing that segment could be worth.</p>
+<div class="gd-bar">
+<span class="gd-grp" role="group" aria-label="Break down by"><button class="gd-seg" data-k="cut" data-v="top_category" aria-pressed="true">Category</button><button class="gd-seg" data-k="cut" data-v="price_band" aria-pressed="false">Price band</button></span>
+<span class="gd-grp" role="group" aria-label="Rate"><button class="gd-seg" data-k="rate" data-v="view_to_cart" aria-pressed="false">View → cart</button><button class="gd-seg" data-k="rate" data-v="cart_to_purchase" aria-pressed="false">Cart → purchase</button><button class="gd-seg" data-k="rate" data-v="view_to_purchase" aria-pressed="true">View → purchase</button></span>
+</div>
+<div class="gd-two">
+<div class="gd-card" id="funnel-chart"><div class="gd-chart" data-draw="funnel" data-source="funnel"></div><p class="gd-cap" style="margin-top:8px">Dashed line: store average. Categories under 100K views are left out. Price and category overlap, so price differences are a hypothesis, not a cause.</p></div>
+<div class="gd-card" id="what-if">
+<h3>What if this segment improved?</h3>
+<select class="dash-select" data-draw="segment" aria-label="Segment" data-source="funnel"></select>
+<div data-draw="segstats" data-source="funnel" style="margin-top:8px"></div>
+<label>View → cart: <b data-draw="dx">—</b><input type="range" class="gd-dx" min="0" max="3" step="0.1" value="0" aria-label="Points added to view to cart"></label>
+<label>Cart → purchase: <b data-draw="dy">—</b><input type="range" class="gd-dy" min="0" max="20" step="1" value="5" aria-label="Points added to cart to purchase"></label>
+<div class="gd-out"><span class="gd-cap">Extra purchases in the 19 days</span><span class="gd-big" data-draw="extra" data-source="funnel">—</span><p class="gd-cap">Arithmetic, not a forecast: it assumes the rate can move and that added carts convert like today's.</p></div>
+</div>
+</div>
+</section>
+
+<section id="retention">
+<h2>Sale-week buyers come back less often</h2>
+<p class="gd-mut">Buyers first seen in the sale week repeat at <b data-draw="val" data-fmt="p1" data-source="week1" data-field="rate" data-where="cohort_week=2019-11-11">—</b> a week later, against <span data-draw="val" data-fmt="p1" data-source="week1" data-field="rate" data-where="cohort_week=2019-10-21">—</span> and <span data-draw="val" data-fmt="p1" data-source="week1" data-field="rate" data-where="cohort_week=2019-10-28">—</span> for the two late-October cohorts.</p>
+<div class="gd-bar"><span class="gd-grp" role="group" aria-label="Line up columns by"><button class="gd-seg" data-k="align" data-v="age" aria-pressed="true">Weeks since first purchase</button><button class="gd-seg" data-k="align" data-v="cal" aria-pressed="false">Calendar week</button></span></div>
+<div class="gd-card" id="retention-chart" data-embeddable><div class="gd-chart" data-draw="heat" data-source="retention"></div><p class="gd-cap" style="margin-top:8px">Share of each cohort that bought again in that week. * = partial week, so the rate is understated. Line up by calendar week to see that most cohorts rise in the sale week (Nov 11) and all of them dip after it. The next section tests whether timing explains the gap. Early-October cohorts include existing customers whose earlier purchases are not visible.</p></div>
+</section>
+
+<section id="why">
+<h2>One day drives it: Nov 17 buyers returned at half the usual rate</h2>
+<p class="gd-mut"><span data-draw="val" data-fmt="k" data-source="sale_day" data-field="sale_day_buyers" data-row="0">—</span> people first bought on Nov 17, and <b data-draw="val" data-fmt="p1" data-source="sale_day" data-field="sale_day_rate" data-row="0">—</b> bought again within 13 days. Before the sale it was <b data-draw="val" data-fmt="p1" data-source="sale_day" data-field="normal_rate" data-row="0">—</b>. The other days of that week look normal, at <span data-draw="val" data-fmt="p1" data-source="sale_day" data-field="rest_of_week_rate" data-row="0">—</span>.</p>
+<div class="gd-bar"><span class="gd-grp" role="group" aria-label="First-purchase day metric"><button class="gd-seg" data-k="first" data-v="r13" aria-pressed="true">Back within 13 days</button><button class="gd-seg" data-k="first" data-v="r7" aria-pressed="false">Back within 7 days</button><button class="gd-seg" data-k="first" data-v="n" aria-pressed="false">First-time buyers</button></span></div>
+<div class="gd-card" id="why-days" data-embeddable><div class="gd-chart" data-draw="firstday" data-source="first_day"></div><p class="gd-cap" style="margin-top:8px">By date of first purchase. Days too close to Nov 30 to observe the full window are left out. No purchases were logged on Nov 15. Buyers from Nov 4 on had the sale inside their 13 days, and Nov 16 buyers had it the next day, which lifts their rates.</p></div>
+<div class="gd-even" style="margin-top:16px">
+<div class="gd-card" id="why-mix"><h3>It is not what they bought</h3>
+<div class="gd-bar"><span class="gd-grp" role="group" aria-label="Compare by"><button class="gd-seg" data-k="mix" data-v="top_category" aria-pressed="true">Category</button><button class="gd-seg" data-k="mix" data-v="price_band" aria-pressed="false">Price band</button></span></div>
+<ul class="gd-key"><li><i class="gd-c0"></i>Late-October buyers</li><li><i class="gd-c3"></i>Sale-week buyers</li></ul>
+<div class="gd-chart" data-draw="mix" data-source="sale_buyers"></div><p class="gd-cap" style="margin-top:8px">Repeat rate one week later, by first product bought. Categories with under 2,000 sale-week buyers are left out.</p></div>
+<div class="gd-card" id="why-read"><h3>What was ruled out, and what was not</h3><dl class="gd-plan">
+<dt>Product mix</dt><dd>Ruled out. Different categories and prices explain <span data-draw="val" data-fmt="pts" data-source="gap" data-field="mix" data-row="0">—</span> points of the <span data-draw="val" data-fmt="pts" data-source="gap" data-field="total" data-row="0">—</span>-point gap.</dd>
+<dt>A slow week</dt><dd>Ruled out as the main cause. People who first bought on Nov 18–23 came back within 7 days at <span data-draw="val" data-fmt="p1" data-source="sale_day" data-field="after_7d" data-row="0">—</span>, against <span data-draw="val" data-fmt="p1" data-source="sale_day" data-field="normal_7d" data-row="0">—</span> before the sale.</dd>
+<dt>Late logging</dt><dd>Unlikely. Nearly all Nov 17 purchase sessions have a product view that day, so these are real shopping trips.</dd>
+<dt>Still open</dt><dd>Whether they came only for the deal, or bought early what they would have bought later. The data has no discounts, coupons or traffic sources.</dd>
+</dl></div>
+</div>
+</section>
+
+<section class="gd-even">
+<div class="gd-card" id="growth">
+<h2>The sale was a spike, not a step up</h2>
+<p class="gd-cap" style="margin-bottom:10px">Buyers per week. Churned = bought last week, not this week. * = partial week.</p>
+<ul class="gd-key"><li><i class="gd-c0"></i>New</li><li><i class="gd-c1"></i>Retained</li><li><i class="gd-c2"></i>Resurrected</li><li><i class="gd-c3"></i>Churned</li></ul>
+<div class="gd-chart" data-draw="growth" data-source="growth"></div>
+</div>
+<div class="gd-card" id="segments">
+<h2>A tenth of buyers bring in over a third of revenue</h2>
+<p class="gd-cap" style="margin-bottom:10px">Recency, frequency and spend segments, all Oct – Nov buyers.</p>
+<ul class="gd-key"><li><i class="gd-c0"></i>Share of buyers</li><li><i class="gd-c1"></i>Share of revenue</li></ul>
+<div class="gd-chart" data-draw="rfm" data-source="rfm"></div>
+</div>
+</section>
+
+<section id="opportunity">
+<h2>One-time buyers are the largest pool for a next purchase</h2>
+<p class="gd-mut">What one more order would be worth if a share of each group came back. Move the sliders: the groups are unlikely to respond at the same rate.</p>
+<div class="gd-two">
+<div class="gd-card" id="opportunity-chart" data-embeddable><div class="gd-chart" style="min-height:190px" data-draw="opp" data-source="opportunity"></div>
+<p style="margin-top:10px">At <b data-draw="r0">—</b> for recent one-time buyers, the at-risk group would need <b data-draw="even" data-source="opportunity">—</b> to be worth as much.</p>
+<p class="gd-cap" style="margin-top:8px">Buyers × share who return × the group's average order. Arithmetic, not a forecast, and revenue rather than profit. Count only returns that would not have happened anyway.</p></div>
+<div class="gd-card" id="opportunity-inputs"><h3>Extra share who buy once more</h3>
+<label>Recent one-time buyers: <b data-draw="r0">—</b><input type="range" class="gd-r0" min="0" max="20" step="0.5" value="5" aria-label="Share of recent one-time buyers who return"></label>
+<label>Lapsed one-time buyers: <b data-draw="r1">—</b><input type="range" class="gd-r1" min="0" max="20" step="0.5" value="5" aria-label="Share of lapsed one-time buyers who return"></label>
+<label>At-risk repeat buyers: <b data-draw="r2">—</b><input type="range" class="gd-r2" min="0" max="20" step="0.5" value="5" aria-label="Share of at-risk repeat buyers who return"></label>
+<p class="gd-cap gd-out">5% is a starting assumption for all three, not a result. Recent buyers come first because they bought about two weeks ago; lapsed buyers have been gone for about six and are likely harder to win back.</p></div>
+</div>
+</section>
+
+<section id="next">
+<h2>What to do, in order</h2>
+<div class="gd-card"><ol class="gd-recs">
+<li><b>Win the second purchase.</b> Recent one-time buyers are <span data-draw="val" data-fmt="p0" data-source="opportunity" data-field="share_of_buyers" data-where="group=Recent one-time buyers">—</span> of all buyers and the largest pool above. Test personalised recommendations within 7 days of the first purchase.</li>
+<li><b>Judge sales on who stays.</b> The one-day peak brought the most buyers and the fewest returns. Hold out a random share of shoppers at the next sale to measure added buyers and their 30-day repeat rate.</li>
+<li><b>Win back at-risk repeat buyers.</b> They are <span data-draw="val" data-fmt="p0" data-source="rfm" data-field="share_of_buyers" data-where="segment=4. At risk">—</span> of buyers and <span data-draw="val" data-fmt="p0" data-source="rfm" data-field="share_of_revenue" data-where="segment=4. At risk">—</span> of revenue. Test a win-back offer against no offer.</li>
+<li><b>Tag uncategorised products.</b> Only <span data-draw="val" data-fmt="p0" data-source="funnel" data-field="cart_to_purchase" data-where="cut=top_category&amp;segment=unknown">—</span> of their carts are bought, against <span data-draw="val" data-fmt="p0" data-source="funnel" data-field="cart_to_purchase" data-where="cut=top_category&amp;segment=electronics">—</span> for electronics. Tag the most-viewed ones first, then measure.</li>
+</ol></div>
+</section>
+
+<section id="experiment">
+<h2>The first test: a reason to come back within a week</h2>
+<p class="gd-mut">A proposed design. It has not been run.</p>
+<div class="gd-two">
+<div class="gd-card" id="plan"><dl class="gd-plan">
+<dt>Hypothesis</dt><dd>Showing products related to a first purchase within 7 days brings more buyers back, because interest is still fresh.</dd>
+<dt>Who</dt><dd>Everyone completing a first purchase, outside sale weeks</dd>
+<dt>Split</dt><dd>50/50 by user, assigned at first purchase. Control keeps today's experience.</dd>
+<dt>Main metric</dt><dd>Share who buy again, in a different session, within 30 days</dd>
+<dt>Guardrails</dt><dd>Unsubscribe rate and average order value</dd>
+<dt>Ship if</dt><dd>The 95% interval for the lift is above zero, the lift covers its cost, and neither guardrail gets worse</dd>
+<dt>If flat</dt><dd>Don't ship. Check whether buyers saw the recommendations before testing a different idea.</dd>
+<dt>If mixed</dt><dd>Repeat rate up but a guardrail down: hold, narrow who gets it, and retest</dd>
+</dl></div>
+<div class="gd-card" id="sizing">
+<h3>How many buyers it needs</h3>
+<label>Current 30-day repeat rate: <b data-draw="base">—</b><input type="range" class="gd-base" min="5" max="60" step="1" value="35" aria-label="Assumed baseline repeat rate"></label>
+<label>Smallest lift to detect: <b data-draw="mde">—</b><input type="range" class="gd-mde" min="0.5" max="5" step="0.5" value="1" aria-label="Minimum detectable lift in points"></label>
+<div class="gd-out"><span class="gd-cap">Buyers needed per group</span><span class="gd-big" data-draw="size">—</span><p class="gd-cap">About <span data-draw="weeks" data-source="growth">—</span> of enrolment at the last full week's new buyers, plus 30 days of follow-up. The 35% start is an assumption, not a result. 95% confidence, 80% power.</p></div>
+</div>
+</div>
+</section>
+
+<section id="quality">
+<h2>Two tracking gaps decide which days can be trusted</h2>
+<p class="gd-mut">Cart events were under-logged until Nov 7, and no purchases were logged from Nov 14 18:09 to Nov 16 08:32. The funnel uses only Nov 8–13 and Nov 18–30.</p>
+<div class="gd-bar"><span class="gd-grp" role="group" aria-label="Daily metric"><button class="gd-seg" data-k="day" data-v="skip_cart_share" aria-pressed="true">Bought without a cart event</button><button class="gd-seg" data-k="day" data-v="purchases" aria-pressed="false">Purchases</button><button class="gd-seg" data-k="day" data-v="carts" aria-pressed="false">Carts</button><button class="gd-seg" data-k="day" data-v="views" aria-pressed="false">Views</button></span></div>
+<div class="gd-card" id="quality-chart"><div class="gd-chart" data-draw="daily" data-source="daily"></div><p class="gd-cap" style="margin-top:8px">Shaded: the 19 days used for the funnel.</p></div>
+</section>
+
+<details class="gd-card gd-defs" id="definitions"><summary>How each metric and segment is defined</summary><dl class="gd-plan">
+<dt>Product-session</dt><dd>One product seen by one shopper in one session. Repeated views count once. A cart counts only after a view in the same session, and a purchase only with both.</dd>
+<dt>Cohort</dt><dd>Everyone whose first purchase in the data fell in the same week, Monday to Sunday</dd>
+<dt>Repeat rate</dt><dd>Share of a cohort that bought again in a given later week</dd>
+<dt>New</dt><dd>First purchase in the data this week</dd>
+<dt>Retained</dt><dd>Bought this week and last week</dd>
+<dt>Resurrected</dt><dd>Bought this week and at some earlier point, but not last week</dd>
+<dt>Churned</dt><dd>Bought last week but not this week. They may still return later.</dd>
+<dt>Quick ratio</dt><dd>(New + resurrected) ÷ churned. Below 1 means the weekly buyer count is shrinking.</dd>
+<dt>Champions</dt><dd>Among the most recent 40% of buyers, with 3 or more purchase sessions</dd>
+<dt>Loyal</dt><dd>Among the most recent 60%, with 2 or more sessions, and not Champions</dd>
+<dt>New buyers</dt><dd>Among the most recent 40%, with one session</dd>
+<dt>Needs attention</dt><dd>The middle 20% by recency, with one session</dd>
+<dt>At risk</dt><dd>The least recent 40%, with 2 or more sessions</dd>
+<dt>Lapsed one-timers</dt><dd>The least recent 40%, with one session</dd>
+<dt>Recent one-time</dt><dd>New buyers and Needs attention together</dd>
+</dl></details>
+</div>
+<script>
+const S={cut:'top_category',rate:'view_to_purchase',align:'age',day:'skip_cart_share',first:'r13',mix:'top_category',seg:'unknown'};
+const RD={cut:['funnel','segment','segstats','extra'],rate:['funnel'],align:['heat'],day:['daily'],first:['firstday'],mix:['mix']};
+const F={pts:v=>v.toFixed(1),p0:d3.format('.0%'),p1:d3.format('.1%'),p2:d3.format('.2%'),k:v=>d3.format(',.0f')(v/1e3)+'K',n:d3.format(',.0f'),m:v=>v>=1e6?d3.format('.1f')(v/1e6)+'M':v>=1e3?d3.format(',.0f')(v/1e3)+'K':d3.format(',.0f')(v)};
+const day=d3.utcFormat('%b %-d'),dt=s=>new Date(s+'T00:00:00Z'),addW=(d,n)=>new Date(+d+n*6048e5);
+const nm=s=>s.replace(/^\d\. /,'').replace('unknown','uncategorised').replace('_',' ');
+const C=i=>dash.colors[i];
+
+dash.calc('flat_range',{title:'Weekly buyers outside the sale',description:'Lowest and highest full week, without the sale week of Nov 11',inputs:['growth'],fn:(growth)=>{
+  const v=growth.filter(r=>r.is_partial_week==='False'&&r.event_week!=='2019-11-11').map(r=>+r.buyers);
+  return v.length?[{low:Math.min(...v),high:Math.max(...v)}]:[];}});
+dash.calc('opportunity',{title:'Value of one more order by group',description:'Buyers, average order and total value if everyone in the group bought once more',inputs:['rfm'],fn:(rfm)=>{
+  const total=rfm.reduce((s,r)=>s+ +r.buyers,0);
+  return [['Recent one-time buyers',['3. New buyers','5. Needs attention']],['Lapsed one-time buyers',['6. Lapsed one-timers']],['At-risk repeat buyers',['4. At risk']]].map(([group,names])=>{
+    const a=rfm.filter(r=>names.includes(r.segment)),buyers=a.reduce((s,r)=>s+ +r.buyers,0),pool=a.reduce((s,r)=>s+r.buyers*r.avg_order_value,0);
+    return {group,buyers,share_of_buyers:buyers/total,average_order:pool/buyers,value_if_all_return:pool};});}});
+dash.calc('sale_day',{title:'Nov 17 buyers against other days',description:'Before the sale = first purchase Oct 21 to Nov 1, whose 13 days end before the sale. Rest of week = Nov 11 to 16.',inputs:['first_day'],fn:(first_day)=>{
+  const part=(from,to)=>first_day.filter(r=>r.first_date>=from&&r.first_date<=to),sum=(a,k)=>a.reduce((s,r)=>s+ +r[k],0),rate=(a,k)=>sum(a,k)/sum(a,'first_time_buyers');
+  const sale=part('2019-11-17','2019-11-17'),normal=part('2019-10-21','2019-11-01'),rest=part('2019-11-11','2019-11-16'),after=part('2019-11-18','2019-11-23');
+  return first_day.length?[{sale_day_buyers:sum(sale,'first_time_buyers'),sale_day_rate:rate(sale,'back_within_13_days'),normal_rate:rate(normal,'back_within_13_days'),rest_of_week_rate:rate(rest,'back_within_13_days'),after_7d:rate(after,'back_within_7_days'),normal_7d:rate(normal,'back_within_7_days')}]:[];}});
+dash.calc('gap',{title:'Repeat-rate gap split by cause',description:'Percentage points by which sale-week buyers returned less than late-October buyers, split by category and price of the first product',inputs:['sale_buyers'],fn:(sale_buyers)=>{
+  const a=sale_buyers.filter(r=>r.cut==='category_and_price'),mix=-100*a.reduce((s,r)=>s+ +r.mix_effect,0),same=-100*a.reduce((s,r)=>s+ +r.rate_effect,0);
+  return a.length?[{mix,same_product:same,total:mix+same}]:[];}});
+dash.calc('week1',{title:'Repeat rate one week later',description:'Buyers active in week 1 divided by cohort size',inputs:['retention'],fn:(retention)=>
+  retention.filter(r=>r.cohort_type==='buyers'&&+r.week_offset===1).map(r=>({cohort_week:r.cohort_week,rate:r.active_users/r.cohort_size}))});
+dash.calc('one_time',{title:'Buyers with one purchase session',description:'New buyers, needs attention and lapsed one-timers as a share of all buyers',inputs:['rfm'],fn:(rfm)=>{
+  const t=rfm.reduce((s,r)=>s+ +r.buyers,0),o=rfm.filter(r=>+r.avg_purchase_sessions===1).reduce((s,r)=>s+ +r.buyers,0);
+  return t?[{share:o/t}]:[];}});
+
+function rowsOf(el,id,msg){const g=dash.data(id);if(g.status==='ok')return g.data;el.replaceChildren(document.createTextNode(g.status==='error'?'This part could not load its data.':(msg??'')));return null;}
+dash.draw('val',el=>{
+  const g=dash.data(el.dataset.source);if(g.status!=='ok'){el.textContent='—';return;}
+  const w=(el.dataset.where||'').split('&').filter(Boolean).map(s=>s.split('='));
+  const r=el.dataset.row!=null?g.data[+el.dataset.row]:g.data.find(d=>w.every(([k,v])=>d[k]===v));
+  el.textContent=r?F[el.dataset.fmt](+r[el.dataset.field]):'—';});
+
+function stage(el,h,label){el.replaceChildren();const W=el.clientWidth;
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${h}`).attr('height',h).attr('role','img').attr('aria-label',label);
+  const tip=d3.select(el).append('div').attr('class','gd-tip').style('display','none');
+  const show=(ev,head,lines)=>{tip.style('display',null).text('');tip.append('b').text(head);lines.forEach(l=>tip.append('div').text(l));
+    const [x,y]=d3.pointer(ev,el),n=tip.node(),tw=n.offsetWidth,th=n.offsetHeight;
+    tip.style('left',Math.max(0,Math.min(W-tw,x+14))+'px').style('top',Math.max(0,y-th-12)+'px');};
+  return {svg,W,h,show,hide:()=>tip.style('display','none')};}
+const hits=(sel,s,head,lines)=>sel.on('pointermove pointerdown',(ev,d)=>s.show(ev,head(d),lines(d))).on('pointerleave',s.hide);
+const widest=(svg,a)=>{const t=svg.append('text');let m=0;a.forEach(x=>{t.text(x);m=Math.max(m,t.node().getComputedTextLength());});t.remove();return m;};
+
+const segs=rows=>rows.filter(r=>r.cut===S.cut&&+r.viewed>=1e5);
+const cur=rows=>{const a=segs(rows);return a.find(r=>r.segment===S.seg)||a.find(r=>r.segment==='unknown')||a[0];};
+const pick=s=>{S.seg=s;['funnel','segment','segstats','extra'].forEach(n=>dash.draw(n));};
+dash.draw('funnel',el=>{const all=rowsOf(el,'funnel');if(!all)return;
+  const a=S.cut==='price_band'?segs(all):segs(all).sort((x,y)=>y[S.rate]-x[S.rate]),avg=+all.find(r=>r.cut==='overall')[S.rate],sel=cur(all);
+  const s=stage(el,a.length*30+34,'Bar chart of conversion rate by segment, with the store average'),f=S.rate==='cart_to_purchase'?F.p0:F.p1;
+  const L=widest(s.svg,a.map(r=>nm(r.segment)))+12,x=d3.scaleLinear([0,Math.max(avg,d3.max(a,r=>+r[S.rate]))],[L,s.W-48]);
+  const g=s.svg.selectAll('g').data(a).join('g').attr('transform',(d,i)=>`translate(0,${i*30+22})`).style('cursor','pointer').on('click',(e,d)=>pick(d.segment));
+  g.append('rect').attr('width',s.W).attr('height',30).attr('fill','transparent');
+  g.append('text').attr('x',L-8).attr('y',19).attr('text-anchor','end').attr('class',d=>d===sel?'ink':null).style('font-weight',d=>d===sel?600:null).text(d=>nm(d.segment));
+  g.append('rect').attr('x',L).attr('y',5).attr('height',20).attr('rx',3).attr('width',d=>x(+d[S.rate])-L).style('fill',C(0)).style('opacity',d=>d===sel?1:.45);
+  g.append('text').attr('class','ink').attr('x',d=>x(+d[S.rate])+6).attr('y',19).text(d=>f(+d[S.rate]));
+  s.svg.insert('line','g').attr('x1',x(avg)).attr('x2',x(avg)).attr('y1',18).attr('y2',s.h-10).style('stroke','var(--cds-chart-reference)').attr('stroke-dasharray','4 3').style('pointer-events','none');
+  const ex=x(avg)>s.W-80;s.svg.append('text').attr('x',x(avg)).attr('y',12).attr('text-anchor',ex?'end':'middle').text('average '+f(avg));
+  hits(g,s,d=>nm(d.segment),d=>[F.n(+d.viewed)+' viewed',`${F.n(+d.carted)} carted (${F.p1(+d.view_to_cart)})`,`${F.n(+d.purchased)} bought (${F.p1(+d.cart_to_purchase)} of carts)`]);});
+dash.draw('segment',el=>{const g=dash.data('funnel');if(g.status!=='ok'){el.replaceChildren();return;}
+  el.replaceChildren(...segs(g.data).map(r=>new Option(nm(r.segment),r.segment)));el.value=cur(g.data).segment;el.onchange=()=>pick(el.value);});
+dash.draw('segstats',el=>{const a=rowsOf(el,'funnel');if(!a)return;const r=cur(a),o=a.find(d=>d.cut==='overall');el.replaceChildren();
+  [['View → cart','view_to_cart'],['Cart → purchase','cart_to_purchase']].forEach(([t,k])=>{const d=d3.select(el).append('div').attr('class','gd-row');d.append('span').text(t);d.append('span').text(`${F.p1(+r[k])} · store ${F.p1(+o[k])}`);});});
+const num=(c,d)=>{const e=document.querySelector(c);return e?+e.value:d;};
+dash.draw('dx',el=>{el.textContent='+'+num('.gd-dx',0).toFixed(1)+' points';});
+dash.draw('dy',el=>{el.textContent='+'+num('.gd-dy',0)+' points';});
+dash.draw('extra',el=>{const g=dash.data('funnel');if(g.status!=='ok'){el.textContent='—';return;}
+  const r=cur(g.data),o=g.data.find(d=>d.cut==='overall'),v=+r.viewed,c=+r.carted+v*num('.gd-dx',0)/100,b=c*(+r.purchased/+r.carted+num('.gd-dy',0)/100)-r.purchased;
+  el.textContent=`+${F.n(Math.round(b/100)*100)} (+${F.p1(b/+o.purchased)})`;});
+
+dash.draw('heat',el=>{const all=rowsOf(el,'retention');if(!all)return;
+  const a=all.filter(r=>r.cohort_type==='buyers'&&+r.week_offset>0).map(r=>({c:r.cohort_week,o:+r.week_offset,v:r.active_users/r.cohort_size,p:r.offset_week_is_partial==='True',w:addW(dt(r.cohort_week),+r.week_offset)}));
+  const rows=[...new Set(a.map(d=>d.c))].sort(),cal=S.align==='cal',key=d=>cal?+d.w:d.o,cols=[...new Set(a.map(key))].sort((x,y)=>x-y),rh=32,top=38;
+  const s=stage(el,top+rows.length*rh+4,'Heatmap of repeat purchase rate by first-purchase cohort and week');
+  const lab=c=>day(dt(c))+(c==='2019-11-11'?(s.W>560?' · sale week':' · sale'):''),L=widest(s.svg,rows.map(lab))+14,cw=(s.W-L)/cols.length;
+  cols.forEach((c,i)=>{const t=s.svg.append('text').attr('text-anchor','middle');const X=L+cw*(i+.5);
+    (cal?d3.utcFormat('%b|%-d')(new Date(c)).split('|'):['wk',c]).forEach((w,j)=>t.append('tspan').attr('x',X).attr('y',14+j*14).text(w));});
+  rows.forEach((c,i)=>s.svg.append('text').attr('class',c==='2019-11-11'?'ink':null).attr('x',L-8).attr('y',top+i*rh+20).attr('text-anchor','end').text(lab(c)));
+  const g=s.svg.selectAll('g').data(a).join('g').attr('transform',d=>`translate(${L+cols.indexOf(key(d))*cw},${top+rows.indexOf(d.c)*rh})`);
+  g.append('rect').attr('x',1).attr('y',1).attr('width',cw-2).attr('height',rh-2).attr('rx',3).style('fill',d=>`color-mix(in srgb, ${C(0)} ${Math.min(60,d.v/.2*60).toFixed(0)}%, var(--color-panel))`);
+  g.append('text').attr('class','ink').attr('x',cw/2).attr('y',20).attr('text-anchor','middle').style('font-size',cw<44?'10px':null).text(d=>(cw<44?F.p0:F.p1)(d.v)+(d.p?'*':''));
+  hits(g,s,d=>`First bought week of ${day(dt(d.c))}`,d=>[`${F.p1(d.v)} bought again`,`Week ${d.o}, starting ${day(d.w)}`].concat(d.p?['Partial week: understated']:[]));});
+
+dash.draw('growth',el=>{const raw=rowsOf(el,'growth');if(!raw)return;
+  const a=raw.filter(r=>r.churned),s=stage(el,300,'Stacked bars of new, retained and resurrected buyers by week, with churned buyers below zero');
+  const up=['new','retained','resurrected'],hi=d3.max(a,r=>+r.buyers),lo=d3.max(a,r=>+r.churned),y=d3.scaleLinear([-lo*1.05,hi*1.05],[262,8]),L=44,x=d3.scaleBand(a.map(r=>r.event_week),[L,s.W]).padding(.3);
+  s.svg.append('g').attr('class','ax').attr('transform',`translate(${L},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(s.W-L)).tickFormat(v=>F.k(Math.abs(v))));
+  s.svg.append('line').attr('x1',L).attr('x2',s.W).attr('y1',y(0)).attr('y2',y(0)).style('stroke','var(--cds-chart-axis)');
+  const g=s.svg.selectAll('g.b').data(a).join('g').attr('transform',d=>`translate(${x(d.event_week)},0)`),bw=x.bandwidth();
+  g.append('rect').attr('x',-x.step()*.15).attr('width',x.step()).attr('height',290).attr('fill','transparent');
+  g.each(function(d){let b=0;up.forEach((k,i)=>{d3.select(this).append('rect').attr('width',bw).attr('y',y(b+ +d[k])).attr('height',Math.max(0,y(b)-y(b+ +d[k])-1.5)).attr('rx',2).style('fill',C(i));b+=+d[k];});
+    d3.select(this).append('rect').attr('width',bw).attr('y',y(0)+1.5).attr('height',y(-d.churned)-y(0)-1.5).attr('rx',2).style('fill',C(3));});
+  const m=x.step()<44;
+  g.append('text').attr('text-anchor','middle').attr('x',bw/2).attr('y',m?278:284).each(function(d){const p=day(dt(d.event_week)).split(' '),t=d3.select(this),st=d.is_partial_week==='True'?'*':'';
+    if(m){t.append('tspan').attr('x',bw/2).text(p[0]);t.append('tspan').attr('x',bw/2).attr('dy',14).text(p[1]+st);}else t.text(p.join(' ')+st);});
+  hits(g,s,d=>'Week of '+day(dt(d.event_week)),d=>[F.n(+d.buyers)+' buyers',F.n(+d.new)+' new',F.n(+d.retained)+' retained',F.n(+d.resurrected)+' resurrected',F.n(+d.churned)+' churned','Quick ratio '+(+d.quick_ratio).toFixed(2)]);});
+
+dash.draw('rfm',el=>{const a=rowsOf(el,'rfm');if(!a)return;const s=stage(el,a.length*48+8,'Paired bars of share of buyers and share of revenue by segment');
+  const L=widest(s.svg,a.map(r=>nm(r.segment)))+12,x=d3.scaleLinear([0,d3.max(a,r=>Math.max(r.share_of_buyers,r.share_of_revenue))],[L,s.W-40]);
+  const g=s.svg.selectAll('g').data(a).join('g').attr('transform',(d,i)=>`translate(0,${i*48+4})`);g.append('rect').attr('width',s.W).attr('height',48).attr('fill','transparent');
+  g.append('text').attr('x',L-8).attr('y',25).attr('text-anchor','end').text(d=>nm(d.segment));
+  ['share_of_buyers','share_of_revenue'].forEach((k,i)=>{g.append('rect').attr('x',L).attr('y',3+i*18).attr('height',16).attr('rx',3).attr('width',d=>x(+d[k])-L).style('fill',C(i));
+    g.append('text').attr('class','ink').attr('x',d=>x(+d[k])+5).attr('y',15+i*18).text(d=>F.p0(+d[k]));});
+  hits(g,s,d=>nm(d.segment),d=>[F.n(+d.buyers)+' buyers',(+d.avg_purchase_sessions).toFixed(1)+' purchase sessions each','$'+F.n(+d.avg_order_value)+' average order',(+d.avg_recency_days).toFixed(0)+' days since last purchase']);});
+
+dash.draw('daily',el=>{const raw=rowsOf(el,'daily');if(!raw)return;const k=S.day,a=raw.map(r=>({d:dt(r.event_date),v:+r[k]})),pc=k==='skip_cart_share',f=pc?F.p0:F.m;
+  const s=stage(el,240,'Line chart of the chosen daily metric, October to November 2019'),x=d3.scaleUtc(d3.extent(a,d=>d.d),[48,s.W-14]),y=d3.scaleLinear([0,d3.max(a,d=>d.v)],[208,12]).nice(5),H=432e5;
+  [['2019-11-08','2019-11-13'],['2019-11-18','2019-11-30']].forEach(([p,q])=>s.svg.append('rect').attr('x',x(+dt(p)-H)).attr('width',Math.min(s.W,x(+dt(q)+H))-x(+dt(p)-H)).attr('y',12).attr('height',196).style('fill','var(--cds-chart-muted)').style('opacity',.18));
+  s.svg.append('g').attr('class','ax').attr('transform','translate(48,0)').call(d3.axisLeft(y).ticks(5).tickSize(-(s.W-62)).tickFormat(f));
+  s.svg.append('g').attr('class','ax').attr('transform','translate(0,212)').call(d3.axisBottom(x).tickValues(d3.utcMonday.range(new Date('2019-10-01'),new Date('2019-12-01'),s.W<560?2:1)).tickSize(0).tickPadding(8).tickFormat(day));
+  s.svg.append('path').datum(a).attr('fill','none').style('stroke',C(0)).attr('stroke-width',2).attr('stroke-linejoin','round').attr('d',d3.line(d=>x(d.d),d=>y(d.v)));
+  const c=s.svg.append('g').style('display','none');c.append('line').attr('y1',12).attr('y2',208).style('stroke','var(--cds-chart-reference)');const o=c.append('circle').attr('r',4.5).style('fill',C(0)).style('stroke','var(--color-panel)').attr('stroke-width',2);
+  s.svg.append('rect').attr('width',s.W).attr('height',240).attr('fill','transparent').on('pointermove pointerdown',ev=>{const i=d3.bisector(d=>d.d).center(a,x.invert(d3.pointer(ev,s.svg.node())[0])),d=a[i];
+    c.style('display',null).attr('transform',`translate(${x(d.d)},0)`);o.attr('cy',y(d.v));s.show(ev,day(d.d),[pc?F.p1(d.v)+' of purchase sessions':F.n(d.v)+' '+k]);}).on('pointerleave',()=>{s.hide();c.style('display','none');});});
+
+dash.draw('firstday',el=>{const raw=rowsOf(el,'first_day');if(!raw)return;const m=S.first,k={r13:'back_within_13_days',r7:'back_within_7_days'}[m];
+  const a=raw.filter(r=>!k||(r[k]!=null&&r[k]!=='')).map(r=>({d:dt(r.first_date),n:+r.first_time_buyers,v:k?r[k]/r.first_time_buyers:+r.first_time_buyers})),f=k?F.p0:F.m;
+  const s=stage(el,250,'Line chart by first-purchase date, with Nov 17 marked'),x=d3.scaleUtc(d3.extent(a,d=>d.d),[48,s.W-14]),y=d3.scaleLinear([0,d3.max(a,d=>d.v)*1.08],[216,14]).nice(5),pk=a.find(d=>+d.d===+dt('2019-11-17'));
+  s.svg.append('g').attr('class','ax').attr('transform','translate(48,0)').call(d3.axisLeft(y).ticks(5).tickSize(-(s.W-62)).tickFormat(f));
+  s.svg.append('g').attr('class','ax').attr('transform','translate(0,220)').call(d3.axisBottom(x).tickValues(d3.utcMonday.range(new Date('2019-10-21'),+a.at(-1).d+1)).tickSize(0).tickPadding(8).tickFormat(day));
+  s.svg.append('path').datum(a).attr('fill','none').style('stroke',C(0)).attr('stroke-width',2).attr('stroke-linejoin','round').attr('d',d3.line(d=>x(d.d),d=>y(d.v)));
+  if(pk){const right=x(pk.d)>s.W-120;s.svg.append('circle').attr('cx',x(pk.d)).attr('cy',y(pk.v)).attr('r',5.5).style('fill',C(3)).style('stroke','var(--color-panel)').attr('stroke-width',2);
+    s.svg.append('text').attr('class','ink').attr('x',x(pk.d)+(right?-12:12)).attr('y',y(pk.v)+4).attr('text-anchor',right?'end':'start').style('font-weight',600).text('Nov 17 · '+(k?F.p1:F.k)(pk.v));}
+  const c=s.svg.append('circle').attr('r',4.5).style('display','none').style('fill',C(0)).style('stroke','var(--color-panel)').attr('stroke-width',2);
+  s.svg.append('rect').attr('width',s.W).attr('height',250).attr('fill','transparent').on('pointermove pointerdown',ev=>{const d=a[d3.bisector(d=>d.d).center(a,x.invert(d3.pointer(ev,s.svg.node())[0]))];
+    c.style('display',null).attr('cx',x(d.d)).attr('cy',y(d.v));s.show(ev,day(d.d),[F.n(d.n)+' first-time buyers'].concat(k?[F.p1(d.v)+' bought again']:[]));}).on('pointerleave',()=>{s.hide();c.style('display','none');});});
+dash.draw('mix',el=>{const raw=rowsOf(el,'sale_buyers');if(!raw)return;const a=raw.filter(r=>r.cut===S.mix&&+r.sale_buyers>=2000);if(S.mix==='price_band')a.sort((p,q)=>p.segment<q.segment?-1:1);
+  const s=stage(el,a.length*42+6,'Paired bars of repeat rate for late-October and sale-week buyers'),L=widest(s.svg,a.map(r=>nm(r.segment)))+12,x=d3.scaleLinear([0,d3.max(a,r=>+r.normal_week1_rate)],[L,s.W-48]);
+  const g=s.svg.selectAll('g').data(a).join('g').attr('transform',(d,i)=>`translate(0,${i*42+2})`);g.append('rect').attr('width',s.W).attr('height',42).attr('fill','transparent');
+  g.append('text').attr('x',L-8).attr('y',22).attr('text-anchor','end').text(d=>nm(d.segment));
+  [['normal_week1_rate',0],['sale_week1_rate',3]].forEach(([k,c],i)=>{g.append('rect').attr('x',L).attr('y',2+i*16).attr('height',14).attr('rx',3).attr('width',d=>x(+d[k])-L).style('fill',C(c));
+    g.append('text').attr('class','ink').attr('x',d=>x(+d[k])+5).attr('y',13+i*16).text(d=>F.p1(+d[k]));});
+  hits(g,s,d=>nm(d.segment),d=>[`Late October: ${F.n(+d.normal_buyers)} buyers`,`Sale week: ${F.n(+d.sale_buyers)} buyers`]);});
+
+const rate=i=>num('.gd-r'+i,5)/100,usd=v=>v<500?'$0':v>=1e6?'$'+(v/1e6).toFixed(1)+'M':'$'+F.n(v/1e3)+'K',pt=v=>+(v*100).toFixed(1)+'%';
+[0,1,2].forEach(i=>dash.draw('r'+i,el=>{el.textContent=pt(rate(i));}));
+dash.draw('opp',el=>{const a=rowsOf(el,'opportunity');if(!a)return;const s=stage(el,a.length*58+6,'Bar chart of the value of one more order by group'),v=(d,i)=>d.value_if_all_return*rate(i);
+  const top=d3.max(a,d=>d.value_if_all_return)*.2,x=d3.scaleLinear([0,Math.max(d3.max(a,v)*1.05,top*.3)],[0,s.W-64]);
+  const g=s.svg.selectAll('g').data(a).join('g').attr('transform',(d,i)=>`translate(0,${i*58+4})`);g.append('rect').attr('width',s.W).attr('height',58).attr('fill','transparent');
+  g.append('text').attr('y',14).text(d=>`${d.group} · ${F.k(d.buyers)} buyers`);
+  g.append('rect').attr('y',22).attr('height',22).attr('rx',3).attr('width',(d,i)=>x(v(d,i))).style('fill',C(0));
+  g.append('text').attr('class','ink').attr('x',(d,i)=>x(v(d,i))+6).attr('y',38).text((d,i)=>usd(v(d,i)));
+  hits(g,s,d=>d.group,d=>{const i=a.indexOf(d);return [F.n(d.buyers)+' buyers × '+pt(rate(i))+' = '+F.n(d.buyers*rate(i))+' orders','$'+F.n(d.average_order)+' average order',usd(v(d,i))];});});
+dash.draw('even',el=>{const g=dash.data('opportunity');if(g.status!=='ok'){el.textContent='—';return;}
+  const [a,,c]=g.data;el.textContent=pt(rate(0)*a.value_if_all_return/c.value_if_all_return);});
+const sizeN=()=>{const p=num('.gd-base',35)/100,d=num('.gd-mde',1)/100,q=p+d;return (1.95996+.84162)**2*(p*(1-p)+q*(1-q))/d**2;};
+dash.draw('base',el=>{el.textContent=num('.gd-base',35)+'%';});
+dash.draw('mde',el=>{el.textContent='+'+num('.gd-mde',1).toFixed(1)+' points';});
+dash.draw('size',el=>{const n=sizeN();el.textContent=F.n(n>=1000?Math.round(n/100)*100:Math.ceil(n/10)*10);});
+dash.draw('weeks',el=>{const g=dash.data('growth');if(g.status!=='ok'){el.textContent='—';return;}
+  const r=g.data.filter(d=>d.is_partial_week==='False').at(-1),w=Math.ceil(sizeN()*2/+r.new);el.textContent=w+(w===1?' week':' weeks');});
+
+document.querySelectorAll('.gd-seg').forEach(b=>b.addEventListener('click',()=>{S[b.dataset.k]=b.dataset.v;
+  document.querySelectorAll('.gd-seg').forEach(o=>{if(o.dataset.k===b.dataset.k)o.setAttribute('aria-pressed',o===b);});RD[b.dataset.k].forEach(n=>dash.draw(n));}));
+[['.gd-r0',['r0','opp','even']],['.gd-r1',['r1','opp']],['.gd-r2',['r2','opp']],['.gd-dx',['dx','extra']],['.gd-dy',['dy','extra']],['.gd-base',['base','size','weeks']],['.gd-mde',['mde','size','weeks']]].forEach(([c,n])=>document.querySelectorAll(c).forEach(e=>e.addEventListener('input',()=>n.forEach(k=>dash.draw(k)))));
+document.querySelectorAll('.gd-key i').forEach(i=>{i.style.background=C(+i.className.slice(-1));});
+</script>

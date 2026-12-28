@@ -7,6 +7,12 @@
 > - **Data quality:** the cart event was under-logged until Nov 7 and purchases are missing for about 38 hours in mid-November, so the funnel uses only 19 clean days.
 > - **Recommendation:** get one-time buyers to a second purchase, tested with the experiment proposed in §7.
 
+## Interactive dashboard
+
+[![Dashboard preview](docs/dashboard.png)](docs/index.html)
+
+Download [`docs/index.html`](docs/index.html) and open it in a browser (it needs an internet connection for the chart library). It covers the funnel, retention, the sale-day finding, a what-if calculator and the experiment sizing.
+
 ---
 
 ## 1. Context & question
@@ -136,4 +142,7 @@ scripts/make_sample_data.py   small synthetic dataset for testing
 data/raw/            downloaded CSVs (git-ignored)
 outputs/             query results (CSV) and charts
 notebooks/           charts and narrative
+dashboard/page.html  dashboard layout, text and chart code
+scripts/build_dashboard.py   embeds outputs/*.csv and writes docs/index.html
+docs/index.html      the finished dashboard, one file with its data
 ```
