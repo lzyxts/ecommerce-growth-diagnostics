@@ -3,7 +3,7 @@
 > **TL;DR**
 > - **Problem:** Weekly purchasing users are flat at about 90–108K outside a mid-November sale. Where are we losing them, and what should we fix first?
 > - **Funnel:** 95% of product views never reach the cart. Once in the cart, 45% are bought, so the leverage is on the product page, not checkout.
-> - **Retention:** the sale doubled weekly buyers (202K), but 179K churned the next week, and buyers first acquired in the sale repeat at 7.2% in week 1, against 11–12% for late-October cohorts.
+> - **Retention:** the sale doubled weekly buyers (202K), but 179K churned the next week, and first-time buyers on its peak day (Nov 17) returned at half the usual rate: 9.7% within 13 days, against 20.8% before the sale.
 > - **Data quality:** the cart event was under-logged until Nov 7 and purchases are missing for about 38 hours in mid-November, so the funnel uses only 19 clean days.
 > - **Recommendation:** get one-time buyers to a second purchase, tested with the experiment proposed in §7.
 
@@ -51,7 +51,16 @@ WPU is the North Star rather than revenue because it counts customers getting va
 ![Buyer retention by cohort](outputs/figures/retention_buyers.png)
 
 - Cohorts from Oct 21 to Nov 4 repeat at 11–15% in week 1, then at roughly 6–12% in each later full week.
-- The sale-week cohort (146K new buyers) repeats at 7.2%, about 35–40% below the late-October cohorts. Some of that may be a general post-sale dip.
+- The sale-week cohort (146K new buyers) repeats at 7.2%, about 35–40% below the late-October cohorts.
+
+**Why the sale cohort returns less** · `sql/06_sale_buyers.sql`, `sql/07_repeat_by_first_day.sql`
+
+![Repeat rate by first-purchase date](outputs/figures/repeat_by_first_day.png)
+
+- The drop comes from one day. Nov 17 brought 79K first-time buyers, and 9.7% bought again within 13 days, against 20.8% before the sale. The rest of the sale week looks normal (22.4%).
+- Product mix is ruled out: category and price differences explain about 0.04 of the 4.4-point gap.
+- A slow week is ruled out as the main cause: people who first bought on Nov 18–23 returned within 7 days at 16.7%, against 15.8% before the sale.
+- Still open: deal-seeking or purchases pulled forward. The data has no discount or channel information, so this needs a holdout at the next sale.
 
 ## 5. Growth accounting — new vs. retained vs. churned
 
