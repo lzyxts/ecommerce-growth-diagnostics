@@ -1,17 +1,20 @@
-# E-commerce Growth Diagnostics
+# Driving Repeat Purchases
+
+*E-commerce growth diagnostics on 110M shopping events*
 
 > **TL;DR**
-> - **Problem:** Weekly purchasing users are flat at about 90–108K outside a mid-November sale. Where are we losing them, and what should we fix first?
+> - **Problem:** Weekly purchasing users are flat at about 90–108K outside a mid-November sale. Only 35% of first-time buyers purchase again within 30 days; after a second purchase, 56% make a third.
+> - **Why it matters:** buyers with two purchases bring in $762 each, against $348 for one. Repeat buyers are 30% of buyers and 66% of GMV.
 > - **Funnel:** 95% of product views never reach the cart. Once in the cart, 45% are bought, so the leverage is on the product page, not checkout.
-> - **Retention:** the sale doubled weekly buyers (202K), but 179K churned the next week, and first-time buyers on its peak day (Nov 17) returned at half the usual rate: 9.7% within 13 days, against 20.8% before the sale.
-> - **Data quality:** the cart event was under-logged until Nov 7 and purchases are missing for about 38 hours in mid-November, so the funnel uses only 19 clean days.
-> - **Recommendation:** get one-time buyers to a second purchase, tested with the experiment proposed in §7.
+> - **Sale:** it doubled weekly buyers (202K), but 179K of them did not buy the next week, and first-time buyers on its peak day (Nov 17) returned at half the usual rate: 9.7% within 13 days, against 20.8% before the sale.
+> - **Data quality:** the cart event was under-logged until Nov 7 and purchases are missing for about 50 hours in mid-November, so the funnel uses only 19 clean days.
+> - **Recommendation:** push for the second purchase. Test a 7-day coupon after a first purchase (§7).
 
 ## Interactive dashboard
 
 [![Dashboard preview](docs/dashboard.png)](docs/index.html)
 
-Download [`docs/index.html`](docs/index.html) and open it in a browser (it needs an internet connection for the chart library). It covers the funnel, retention, the sale-day finding, a what-if calculator and the experiment sizing.
+Download [`docs/index.html`](docs/index.html) and open it in a browser (it needs an internet connection for the chart library). It follows one story: the first purchase, the second purchase, the sale, who to push, and the test. It also has a what-if calculator, a coupon break-even calculator and the experiment sizing.
 
 ---
 
@@ -59,13 +62,24 @@ WPU is the North Star rather than revenue because it counts customers getting va
 - Cohorts from Oct 21 to Nov 4 repeat at 11–15% in week 1, then at roughly 6–12% in each later full week.
 - The sale-week cohort (146K new buyers) repeats at 7.2%, about 35–40% below the late-October cohorts.
 
-**Why the sale cohort returns less** · `sql/06_sale_buyers.sql`, `sql/07_repeat_by_first_day.sql`
+**The second purchase is the hardest step** · `sql/13_next_purchase_curve.sql`, `sql/14_gmv_by_purchase_count.sql`
+
+![Chance of another purchase and GMV per buyer](outputs/figures/second_purchase.png)
+
+- 35% of buyers purchase again within 30 days of their first purchase, 56% after the second and 72% after the third.
+- GMV per buyer rises from $348 with one purchase to $762 with two and $1,274 with three, and each purchase is larger too.
+- This is a reason to test, not proof: frequent buyers already spent more on their first purchase ($394 at two purchases, $785 at ten or more).
+
+**Why the sale cohort returns less** · `sql/06`, `07`, `10`, `11` and `12`
 
 ![Repeat rate by first-purchase date](outputs/figures/repeat_by_first_day.png)
 
-- The drop comes from one day. Nov 17 brought 79K first-time buyers, and 9.7% bought again within 13 days, against 20.8% before the sale. The rest of the sale week looks normal (22.4%).
+- Nov 17 brought 79K first-time buyers, and 9.7% bought again within 13 days, against 20.8% before the sale.
+- The pattern belongs to the whole sale, not one day. Nov 16 looks normal only because many of its buyers bought again on Nov 17. Leaving out the next day for everyone, 10.1% of Nov 16 buyers returned, against 17.1% of ordinary buyers.
 - Product mix is ruled out: category and price differences explain about 0.04 of the 4.4-point gap.
 - A slow week is ruled out as the main cause: people who first bought on Nov 18–23 returned within 7 days at 16.7%, against 15.8% before the sale.
+- Late logging is ruled out: 96–97% of Nov 16–17 purchases follow a view of the product in the previous 24 hours, against 99.7% on an ordinary day.
+- Impulse buying is not supported as the main cause: 12.2% of Nov 17 buyers had viewed the category before the sale began, against 13.1% of ordinary buyers.
 - Still open: deal-seeking or purchases pulled forward. The data has no discount or channel information, so this needs a holdout at the next sale.
 
 ## 5. Growth accounting — new vs. retained vs. churned
@@ -89,14 +103,15 @@ WPU is the North Star rather than revenue because it counts customers getting va
 
 ## 7. Recommendation & experiment design
 
-**Recommendation:** move recent one-time buyers (34% of all buyers) to a second purchase.
+**Recommendation:** push for the second purchase. Start with new buyers; if the test pays for itself, extend it to recent one-time buyers (34% of all buyers).
 
-- **Hypothesis:** if we show personalised recommendations within 7 days of a first purchase, more buyers will purchase again, because the follow-up arrives while intent is still fresh.
+- **Hypothesis:** a coupon that expires 7 days after a first purchase gives buyers a reason to come back, so more of them make a second purchase.
 - **Primary metric:** 30-day repeat purchase rate
-- **Guardrails:** unsubscribe rate, average order value
+- **Guardrails:** GMV per buyer after the coupon cost, unsubscribe rate, third purchases without a coupon
+- **Break-even:** 15.8% of first-time buyers already return within 7 days and would use the coupon too, so a 10% coupon needs about +1.8 points to break even on GMV, and more to break even on profit (margin is not in the data)
 - **Unit & split:** user-level, 50/50
-- **Sample size (illustrative):** about 36K buyers per arm to detect +1 percentage point from an *assumed* 35% baseline (α = 0.05, power = 0.8). The real baseline must be measured first.
-- **Duration:** about 2 weeks of enrolment at the ~58K new buyers seen in a normal week, plus a 30-day follow-up
+- **Sample size (illustrative):** about 9K buyers per arm to detect +2 percentage points from a 35% baseline (α = 0.05, power = 0.8). That baseline includes the sale, so an ordinary month may be lower. GMV per buyer varies more and needs a larger group.
+- **Duration:** about 1 week of enrolment at the ~58K new buyers seen in a normal week, plus a 30-day follow-up for the main metric and 60 days for later purchases
 
 ## 8. Limitations
 
@@ -104,7 +119,7 @@ WPU is the North Star rather than revenue because it counts customers getting va
 - The first and last weeks are partial; they are flagged in the outputs and excluded from trend conclusions.
 - No marketing, device or acquisition-channel data, so drop-offs can be located but not fully explained.
 - The cart event was under-logged until Nov 7: 42–69% of purchase sessions had no cart event on those days, against about 1% on normal days afterwards. Cart metrics from before Nov 8 are not used.
-- Purchase events are missing from Nov 14 18:09 to Nov 16 08:32, during the sale.
+- Purchase events are missing from Nov 14 18:09 to Nov 16 08:32 and from Nov 16 15:34 to Nov 17 03:43, during the sale. Sale buyers are therefore undercounted.
 - 32% of events have no category; they are kept as `unknown`.
 - Buyers' history before Oct 1 is not visible, so early-October "new" buyers include existing customers.
 

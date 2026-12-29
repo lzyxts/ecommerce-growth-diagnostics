@@ -9,8 +9,8 @@
 --
 -- Window: only days where every event type was logged completely (see 01b_daily_tracking):
 --   * before 2019-11-08 the cart event was under-logged (45-67% of purchase sessions had no cart)
---   * 2019-11-14 18:09 to 2019-11-16 08:32 has no purchase events at all (logging outage during
---     a sale), and 2019-11-17 carries a catch-up spike, so Nov 14-17 is excluded too
+--   * no purchase events were logged from 2019-11-14 18:09 to 2019-11-16 08:32, or from
+--     2019-11-16 15:34 to 2019-11-17 03:43, both during a sale, so Nov 14-17 is excluded too
 -- That leaves Nov 8-13 and Nov 18-30 (19 days).
 --
 -- Output: one row per cut (overall, by top category, by price band).

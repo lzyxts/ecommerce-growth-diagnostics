@@ -17,9 +17,15 @@ SOURCES = {
     "retention": "03_cohort_retention",
     "growth": "04_growth_accounting",
     "rfm": "05_rfm",
-    "daily": "01b_daily_tracking",
     "sale_buyers": "06_sale_buyers",
     "first_day": "07_repeat_by_first_day",
+    "segment_gmv": "08_segment_gmv",
+    "cohort_gmv": "09_cohort_gmv",
+    "impulse": "10_impulse_or_planned",
+    "sale_days": "11_sale_days",
+    "repeat_split": "12_repeat_without_nov17",
+    "next_purchase": "13_next_purchase_curve",
+    "gmv_by_count": "14_gmv_by_purchase_count",
 }
 
 HEAD = """<!doctype html>
@@ -27,7 +33,8 @@ HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E-commerce growth diagnostics</title>
+<title>Driving Repeat Purchases</title>
+<meta name="description" content="Product analytics case study: most of an online store's buyers stop after one order. What the data shows, and what to test first.">
 <style>
 :root{color-scheme:light dark;--color-fg:#191919;--color-fg-muted:#666;--color-bg:#f9f9f9;--color-panel:#fff;--color-border-line:#e0e0e0;
 --cds-text-secondary:#666;--cds-chart-grid:#e7e7e7;--cds-chart-axis:#c2c2c2;--cds-chart-reference:#666;--cds-chart-muted:#999;
